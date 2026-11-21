@@ -3,6 +3,7 @@
 
 #include "Beasts.h"
 #include "Config.h"
+#include "Rank.h"
 #include "Survey.h"
 
 namespace
@@ -16,8 +17,9 @@ namespace
 		{
 			const auto start = std::chrono::steady_clock::now();
 			Beasts::Apply(config);
+			Rank::Apply(config);
 			const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
-			logger::info("[Startup] Beasts: {} ms", ms);
+			logger::info("[Startup] Beasts and rank: {} ms", ms);
 		}
 		if (config.survey != Config::Survey::kOff) {  // after the changes: the survey shows what the game will give
 			const auto start = std::chrono::steady_clock::now();

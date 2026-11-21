@@ -25,6 +25,18 @@ struct Config
 	};
 	Beasts beasts;
 
+	// Block C: gold by rank, not by the player's level. Each listed gold list (gold only, no other
+	// item) gets a fixed range: its average over a whole game (at the survey levels) times `rarity`,
+	// spread by ± `spread`.
+	struct Rank
+	{
+		bool                     enabled{ true };
+		double                   rarity{ 0.7 };
+		double                   spread{ 0.6 };
+		std::vector<std::string> lists;
+	};
+	Rank rank;
+
 	Survey                     survey{ Survey::kFull };
 	std::vector<std::uint16_t> surveyLevels{ 1, 10, 20, 30, 50 };  // player levels at which expected gold is computed
 

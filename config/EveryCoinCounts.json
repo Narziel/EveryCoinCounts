@@ -27,6 +27,39 @@
 		]
 	},
 
+	// Block C: gold by rank, not by the player's level. Each list below (gold only) gives the same
+	// purse at every level: five amounts, one picked at random. The average is the list's own average
+	// over a whole game (at "survey_levels") times "rarity"; the amounts go from (1 - spread) to
+	// (1 + spread) times that average. Lists of quest rewards, the Thieves Guild and tombs (TombLoot)
+	// are not here and never change.
+	"rank": {
+		"enabled": true,
+		"rarity": 0.7,   // 0.7: about 30 % less gold over a whole game, a little more at the start
+		"spread": 0.6,
+		"lists": [
+			"Skyrim.esm|0x037C27", // LootBanditGold
+			"Skyrim.esm|0x03DED1", // LootBanditGoldBoss
+			"Skyrim.esm|0x06A3C6", // LootForswornGold
+			"Skyrim.esm|0x043BD3", // LootForswornGoldBoss
+			"Skyrim.esm|0x0714EE", // LootCWImperialsGold
+			"Skyrim.esm|0x07161B", // LootCWImperialsGoldBoss
+			"Skyrim.esm|0x071526", // LootCWSonsGold
+			"Skyrim.esm|0x07161C", // LootCWSonsGoldBoss
+			"Skyrim.esm|0x070F85", // LootVampireGold
+			"Skyrim.esm|0x070F87", // LootVampireGoldBoss
+			"Skyrim.esm|0x070EA3", // LootWerewolfGold
+			"Skyrim.esm|0x070EA8", // LootWerewolfGoldBoss
+			"Skyrim.esm|0x071483", // LootHagravenGold
+			"Skyrim.esm|0x07149A", // LootHagravenGoldBoss
+			"Skyrim.esm|0x035064", // LootWarlockGold
+			"Skyrim.esm|0x10FE87", // LootWarlockCorpseGoldSublist
+			"Skyrim.esm|0x10F9D5", // LootFalmerCorpseGoldSublist
+			"Skyrim.esm|0x01ED2A", // LootFalmerGoldBoss
+			"Skyrim.esm|0x0D06FF", // LootGiantGold (giant camp chests; giants themselves carry none)
+			"Skyrim.esm|0x0F77F2"  // LootDragonGold (the dragon's hoard)
+		]
+	},
+
 	// Report in the log, after the changes: "full" (every gold list, race, chest source and NPC
 	// source), "summary" or "off".
 	"survey": "full",

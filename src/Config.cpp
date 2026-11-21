@@ -47,6 +47,13 @@ Config Config::Load()
 			b.exclude = Strings(*it, "exclude");
 			b.keepLists = Strings(*it, "keep_lists");
 		}
+		if (auto it = json.find("rank"); it != json.end() && it->is_object()) {
+			auto& r = cfg.rank;
+			r.enabled = it->value("enabled", true);
+			r.rarity = std::clamp(it->value("rarity", 0.7), 0.0, 5.0);
+			r.spread = std::clamp(it->value("spread", 0.6), 0.0, 1.0);
+			r.lists = Strings(*it, "lists");
+		}
 		if (auto it = json.find("survey_levels"); it != json.end() && it->is_array()) {
 			std::vector<std::uint16_t> levels;
 			for (const auto& v : *it) {
@@ -68,8 +75,9 @@ Config Config::Load()
 	for (auto l : cfg.surveyLevels) {
 		levels += std::format("{}{}", levels.empty() ? "" : ", ", l);
 	}
-	logger::info("[Config] read: survey {}, levels {}; beasts {} ({} included, {} excluded, {} kept lists)",
+	logger::info("[Config] read: survey {}, levels {}; beasts {} ({} included, {} excluded, {} kept lists); rank {} ({} lists, rarity {}, spread {})",
 		kSurveyNames[static_cast<int>(cfg.survey)], levels, cfg.beasts.enabled ? "on" : "off", cfg.beasts.include.size(),
-		cfg.beasts.exclude.size(), cfg.beasts.keepLists.size());
+		cfg.beasts.exclude.size(), cfg.beasts.keepLists.size(), cfg.rank.enabled ? "on" : "off", cfg.rank.lists.size(), cfg.rank.rarity,
+		cfg.rank.spread);
 	return cfg;
 }
