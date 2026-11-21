@@ -36,7 +36,7 @@ Config Config::Load()
 		const auto json = nlohmann::json::parse(file, nullptr, true, true);  // comments allowed
 		if (auto it = json.find("survey"); it != json.end() && it->is_string()) {
 			const auto mode = it->get<std::string>();
-			cfg.survey = mode == "off" ? Survey::kOff : mode == "summary" ? Survey::kSummary : Survey::kFull;
+			cfg.survey = mode == "off" ? Survey::kOff : mode == "full" ? Survey::kFull : Survey::kSummary;
 		}
 		if (auto it = json.find("beasts"); it != json.end() && it->is_object()) {
 			auto& b = cfg.beasts;

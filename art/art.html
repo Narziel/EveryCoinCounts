@@ -1,0 +1,248 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Every Coin Counts art</title>
+
+<link href="fonts/fonts.css" rel="stylesheet"><!-- downloaded by render.ps1 -->
+<style>
+  html, body { margin: 0; padding: 0; background: #070403; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+// Every Coin Counts key art and Nexus banner, drawn in SVG. Render with Edge headless:
+//   see render.ps1 (?key at 1920x1080, ?banner at 1920x480)
+const layout = location.search.includes('banner') ? 'banner' : 'key';
+const W = 1920, H = layout === 'banner' ? 480 : 1080;
+
+// Deterministic random, so every render is the same picture.
+let seed = 11;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+function particles(n, x0, x1, y0, y1, rMin, rMax, color, op) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), r = rMin + rnd() * (rMax - rMin);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${color}" opacity="${(op * (0.35 + rnd() * 0.65)).toFixed(2)}"/>`;
+  }
+  return s;
+}
+
+// A coin lying flat, seen at an angle: rim, face, a small original emblem (a sun wheel).
+function flatCoin(x, y, r, tilt = .42, shade = 1) {
+  const ry = r * tilt;
+  let s = `<g opacity="${shade}">`;
+  s += `<ellipse cx="${x}" cy="${y + r * .12}" rx="${r}" ry="${ry}" fill="#5a3a12"/>`;
+  s += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="url(#coinFace)" stroke="#3a2208" stroke-width="${(r / 14).toFixed(1)}"/>`;
+  s += `<ellipse cx="${x}" cy="${y}" rx="${r * .78}" ry="${ry * .78}" fill="none" stroke="#fff0c0" stroke-opacity=".35" stroke-width="${(r / 18).toFixed(1)}"/>`;
+  s += `<ellipse cx="${x - r * .25}" cy="${y - ry * .3}" rx="${r * .3}" ry="${ry * .2}" fill="#fff8de" opacity=".35"/>`;
+  s += `</g>`;
+  return s;
+}
+
+// A stack of coins.
+function stack(x, y, r, n) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += flatCoin(x + (rnd() - .5) * r * .12, y - i * r * .16, r);
+  return s;
+}
+
+// The great coin standing on its edge, facing the viewer: rim, milled edge, the sun wheel.
+function bigCoin(x, y, r) {
+  let rays = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i * Math.PI / 8, r1 = r * .3, r2 = r * (i % 2 ? .52 : .62);
+    rays += `<line x1="${(Math.cos(a) * r1).toFixed(1)}" y1="${(Math.sin(a) * r1).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}"/>`;
+  }
+  let mill = '';
+  for (let i = 0; i < 72; i++) {
+    const a = i * Math.PI / 36;
+    mill += `<line x1="${(Math.cos(a) * r * .93).toFixed(1)}" y1="${(Math.sin(a) * r * .93).toFixed(1)}" x2="${(Math.cos(a) * r).toFixed(1)}" y2="${(Math.sin(a) * r).toFixed(1)}"/>`;
+  }
+  return `<g transform="translate(${x},${y}) rotate(-8)">
+    <ellipse cx="${r * .1}" cy="${r * 1.02}" rx="${r * .9}" ry="${r * .12}" fill="#000" opacity=".55" filter="url(#soft)"/>
+    <circle r="${r}" cx="${r * .06}" fill="#4a2c0c"/>
+    <circle r="${r}" fill="url(#coinBig)" stroke="#3a2208" stroke-width="5"/>
+    <g stroke="#7a4d16" stroke-width="3" opacity=".7">${mill}</g>
+    <circle r="${r * .82}" fill="none" stroke="#fff0c0" stroke-opacity=".45" stroke-width="3"/>
+    <circle r="${r * .78}" fill="none" stroke="#6b4210" stroke-opacity=".6" stroke-width="2"/>
+    <g stroke="#8a5a1c" stroke-width="${(r / 22).toFixed(1)}" stroke-linecap="round" opacity=".9">${rays}</g>
+    <circle r="${r * .24}" fill="url(#coinFace)" stroke="#6b4210" stroke-width="3"/>
+    <circle r="${r * .1}" fill="#8a5a1c" opacity=".8"/>
+    <path d="M${-r * .62},${-r * .45} A${r * .78},${r * .78} 0 0 1 ${r * .2},${-r * .76}" fill="none" stroke="#fff8de" stroke-width="${(r / 10).toFixed(1)}" stroke-linecap="round" opacity=".35"/>
+  </g>`;
+}
+
+// The scene: a wooden table by candlelight, a leather purse, coins spilling out. Drawn in "key"
+// coordinates (1920x1080), centred on the purse at (1250, 700).
+function scene() {
+  let s = '';
+  // Back wall: dark plaster with a warm glow behind the candle.
+  s += `<rect x="-2000" y="0" width="5000" height="760" fill="url(#wall)"/>`;
+  s += `<ellipse cx="1560" cy="430" rx="520" ry="420" fill="url(#candleGlow)" style="mix-blend-mode:screen"/>`;
+  // A beam and shelf, barely seen.
+  s += `<rect x="-2000" y="150" width="5000" height="30" fill="#1a0f08" opacity=".8"/>`;
+  s += `<rect x="-2000" y="180" width="5000" height="8" fill="#000" opacity=".5"/>`;
+
+  // The table: planks, lit from the candle.
+  let planks = '';
+  for (let i = 0; i < 7; i++) {
+    const y = 760 + i * 52;
+    planks += `<rect x="-2000" y="${y}" width="5000" height="50" fill="url(#plank)" fill-opacity="${(0.75 + rnd() * .25).toFixed(2)}"/>`;
+    planks += `<line x1="-2000" y1="${y}" x2="3000" y2="${y}" stroke="#000" stroke-width="3" opacity=".6"/>`;
+    for (let k = 0; k < 4; k++) {
+      const gx = 500 + rnd() * 1500, gl = 80 + rnd() * 220;
+      planks += `<path d="M${gx},${y + 14 + rnd() * 22} q${gl / 2},${(rnd() - .5) * 8} ${gl},0" stroke="#000" stroke-width="1.5" fill="none" opacity=".35"/>`;
+    }
+  }
+  s += `<g filter="url(#rough)">${planks}</g>`;
+  s += `<g clip-path="url(#tableClip)"><ellipse cx="1400" cy="820" rx="760" ry="160" fill="url(#tableLight)" style="mix-blend-mode:screen"/></g>`;
+
+  // Candle in a pewter holder.
+  s += `<g transform="translate(1590,760)">
+    <ellipse cx="0" cy="-260" rx="220" ry="220" fill="url(#fireGlow)" style="mix-blend-mode:screen"/>
+    <ellipse cx="0" cy="0" rx="74" ry="18" fill="#2a2420" stroke="#120c08" stroke-width="3"/>
+    <path d="M-50,-4 L50,-4 L36,-26 L-36,-26 Z" fill="#3a332c" stroke="#120c08" stroke-width="3"/>
+    <rect x="-30" y="-190" width="60" height="166" rx="6" fill="url(#wax)" stroke="#5a4a33" stroke-width="2"/>
+    <path d="M-30,-182 q12,24 4,56 q-4,18 4,34" stroke="#f3e6c4" stroke-width="7" fill="none" opacity=".7"/>
+    <line x1="0" y1="-190" x2="0" y2="-206" stroke="#1a1410" stroke-width="3"/>
+    <path d="M-16,-204 C-20,-246 -2,-262 0,-300 C6,-262 22,-246 16,-204 Z" fill="url(#flame)" filter="url(#softGlow)"/>
+    <path d="M-7,-206 C-8,-232 0,-240 1,-262 C5,-240 10,-232 7,-206 Z" fill="#fff1c4" opacity=".95"/>
+  </g>`;
+
+  // The purse: a leather sack, drawstring, lying on its side, open toward the viewer.
+  s += `<g transform="translate(1180,640)">
+    <ellipse cx="40" cy="168" rx="300" ry="40" fill="#000" opacity=".6" filter="url(#soft)"/>
+    <path d="M-190,120 C-260,40 -210,-110 -60,-130 C40,-142 120,-96 170,-40 L230,10 C250,40 220,110 150,150 C40,200 -120,190 -190,120 Z" fill="url(#leather)" stroke="#1a0e06" stroke-width="6" filter="url(#rough)"/>
+    <path d="M-150,40 C-120,-40 -40,-80 40,-70" stroke="#000" stroke-width="5" fill="none" opacity=".3"/>
+    <path d="M-170,110 C-80,150 40,150 140,110" stroke="#000" stroke-width="5" fill="none" opacity=".3"/>
+    <path d="M150,-60 C200,-80 250,-40 262,20 C270,70 230,120 190,128" fill="#24140a" stroke="#1a0e06" stroke-width="5"/>
+    <ellipse cx="222" cy="40" rx="40" ry="84" fill="#0c0603" transform="rotate(-14 222 40)"/>
+    <path d="M120,-70 C150,-110 190,-118 222,-96" stroke="#c9a46a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M222,-96 C246,-80 236,-40 214,-46" stroke="#c9a46a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="214" cy="-46" r="9" fill="#a6844f"/>
+    <path d="M-120,-60 C-90,-100 -40,-112 10,-108" stroke="#d9a56a" stroke-width="4" fill="none" opacity=".35"/>
+  </g>`;
+
+  // Coins spilling from the mouth of the purse onto the table.
+  const spill = [[1440, 700, 30], [1490, 745, 34], [1420, 770, 32], [1540, 790, 30], [1470, 820, 36], [1600, 830, 28], [1380, 820, 30],
+    [1660, 860, 32], [1530, 870, 34], [1720, 900, 30], [1450, 880, 28]];
+  for (const [x, y, r] of spill) s += flatCoin(x, y, r);
+  s += stack(980, 880, 40, 7);
+  s += stack(890, 920, 36, 4);
+  s += flatCoin(1060, 940, 38);
+  // The great coin, standing in front.
+  s += bigCoin(1300, 860, 120);
+  // Warm glints.
+  s += particles(40, 1350, 1800, 680, 920, 1.5, 4, '#ffe2a0', .9);
+  return s;
+}
+
+function defs() {
+  return `<defs>
+    <radialGradient id="sky" cx="70%" cy="45%" r="80%">
+      <stop offset="0" stop-color="#3a2210"/><stop offset=".45" stop-color="#170c06"/><stop offset="1" stop-color="#050302"/>
+    </radialGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140b06"/><stop offset="1" stop-color="#2a170b"/></linearGradient>
+    <radialGradient id="candleGlow"><stop offset="0" stop-color="#ffb35c" stop-opacity=".45"/><stop offset=".45" stop-color="#ff7a2a" stop-opacity=".12"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fireGlow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset=".4" stop-color="#ff8a3a" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tableLight" cx="50%" cy="30%"><stop offset="0" stop-color="#ffb060" stop-opacity=".35"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+    <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3519"/><stop offset=".5" stop-color="#3e2210"/><stop offset="1" stop-color="#26140a"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1a"/><stop offset=".6" stop-color="#ffa53d"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8a27a"/><stop offset=".45" stop-color="#efe0b8"/><stop offset="1" stop-color="#8a7656"/></linearGradient>
+    <radialGradient id="leather" cx="60%" cy="25%" r="85%"><stop offset="0" stop-color="#8a5a32"/><stop offset=".5" stop-color="#5a3519"/><stop offset="1" stop-color="#26140a"/></radialGradient>
+    <radialGradient id="coinFace" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fff2c2"/><stop offset=".45" stop-color="#e6b65c"/><stop offset="1" stop-color="#9a6a24"/></radialGradient>
+    <radialGradient id="coinBig" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fff4cc"/><stop offset=".35" stop-color="#f0c66a"/><stop offset=".75" stop-color="#b8822e"/><stop offset="1" stop-color="#7a4d16"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1c9"/><stop offset=".45" stop-color="#e6b65c"/><stop offset=".55" stop-color="#b9822e"/><stop offset="1" stop-color="#f3d38a"/>
+    </linearGradient>
+    <linearGradient id="floorDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="g2"/>
+      <feBlend in="SourceGraphic" in2="g2" mode="multiply"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="tableClip"><rect x="-2000" y="760" width="5000" height="400"/></clipPath>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070403" stop-opacity=".85"/><stop offset=".5" stop-color="#070403" stop-opacity=".45"/><stop offset="1" stop-color="#070403" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="textGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/>
+      <feFlood flood-color="#ffb35c" flood-opacity=".3"/><feComposite in2="b" operator="in" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+    </filter>
+  </defs>`;
+}
+
+function title(x, y, size) {
+  return `<g filter="url(#textGlow)">
+    <text x="${x}" y="${y}" font-family="Cinzel" font-weight="900" font-size="${size}" letter-spacing="${size * .04}" fill="url(#gold)" stroke="#2a1a08" stroke-width="${size / 60}" paint-order="stroke">
+      <tspan x="${x}">Every Coin</tspan><tspan x="${x}" dy="${size * 1.05}">Counts</tspan></text>
+  </g>`;
+}
+
+function render() {
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs()}`;
+  s += `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+
+  if (layout === 'key') {
+    s += `<g transform="translate(120,0)">${scene()}</g>`;
+    s += `<rect x="0" y="700" width="${W}" height="${H - 700}" fill="url(#floorDark)"/>`;
+    s += particles(120, 900, 1900, 60, 700, .8, 2.2, '#ffd9a0', .5);
+    s += `<rect x="0" y="0" width="1100" height="${H}" fill="url(#leftFade)"/>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
+    // Left: title, tagline, badges.
+    s += title(118, 330, 132);
+    s += `<line x1="126" y1="512" x2="760" y2="512" stroke="url(#gold)" stroke-width="2" opacity=".7"/>`;
+    s += `<text x="126" y="582" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="60" fill="#f1e3c4">Every coin has a story.</text>`;
+    s += `<text x="128" y="640" font-family="Cinzel" font-weight="500" font-size="22" letter-spacing="4" fill="#d7b57e">BEASTS CARRY NO PURSE · GOLD FOLLOWS RANK</text>`;
+    const badges = ['SKSE PLUGIN', 'NO ESP', 'LOAD-ORDER AWARE'];
+    let bx = 128;
+    for (const b of badges) {
+      const w = b.length * 16 + 52;
+      s += `<g><rect x="${bx}" y="700" width="${w}" height="52" rx="26" fill="#1c0f07" stroke="#e0b866" stroke-opacity=".55" stroke-width="2"/>
+        <text x="${bx + w / 2}" y="734" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="20" letter-spacing="3" fill="#f0d79a">${b}</text></g>`;
+      bx += w + 18;
+    }
+  } else {
+    // Banner (Nexus page header): the key art reframed. Nexus writes its breadcrumb, the mod
+    // name and the stats over the lower left, and its buttons over the lower right, so the title
+    // and tagline sit high on the left, the scene high on the right, the lower part stays dark.
+    s += `<g transform="translate(700,-200) scale(.55)">${scene()}</g>`;
+    s += particles(70, 1100, 1900, 10, 380, .8, 2, '#ffd9a0', .5);
+    s += `<rect x="0" y="0" width="1300" height="${H}" fill="url(#leftFade)"/>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
+    s += `<defs><radialGradient id="nexusShade" gradientUnits="userSpaceOnUse" cx="0" cy="${H}" r="1100" gradientTransform="translate(0 ${H}) scale(1 .45) translate(0 -${H})">
+      <stop offset="0" stop-color="#070403" stop-opacity=".75"/><stop offset=".55" stop-color="#070403" stop-opacity=".35"/><stop offset="1" stop-color="#070403" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bannerFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient></defs>`;
+    s += `<rect x="0" y="300" width="${W}" height="${H - 300}" fill="url(#bannerFloor)"/>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#nexusShade)"/>`;
+    s += `<g filter="url(#textGlow)"><text x="200" y="150" font-family="Cinzel" font-weight="900" font-size="84" letter-spacing="3" fill="url(#gold)" stroke="#2a1a08" stroke-width="1.7" paint-order="stroke">Every Coin Counts</text></g>`;
+    s += `<line x1="206" y1="180" x2="900" y2="180" stroke="url(#gold)" stroke-width="2" opacity=".7"/>`;
+    s += `<text x="206" y="232" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="46" fill="#f1e3c4">Every coin has a story.</text>`;
+  }
+  s += `<rect width="${W}" height="${H}" filter="url(#grain)" opacity="1"/>`;
+  s += `</svg>`;
+  document.getElementById('out').innerHTML = s;
+}
+
+Promise.all([
+  document.fonts.load('900 100px Cinzel'),
+  document.fonts.load('500 20px Cinzel'),
+  document.fonts.load('700 20px Cinzel'),
+  document.fonts.load('italic 600 50px "Cormorant Garamond"'),
+]).then(render, render);
+</script>
+</body>
+</html>

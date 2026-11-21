@@ -37,7 +37,7 @@ struct Config
 	};
 	Rank rank;
 
-	Survey                     survey{ Survey::kFull };
+	Survey                     survey{ Survey::kSummary };
 	std::vector<std::uint16_t> surveyLevels{ 1, 10, 20, 30, 50 };  // player levels at which expected gold is computed
 
 	// Reads the file; on a missing or invalid file, keeps the defaults and says so.

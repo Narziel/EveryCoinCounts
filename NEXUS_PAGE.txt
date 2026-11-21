@@ -1,0 +1,231 @@
+=====================================================================
+EVERY COIN COUNTS — page Nexus (BBCode, à coller tel quel)
+Rédigée le 2026-11-21 pour la version 1.0.0. Images dans art/.
+Tout est prêt à coller, champ par champ, dans l'ordre du formulaire Nexus.
+=====================================================================
+
+
+---------------------------------------------------------------------
+NOM DU MOD
+---------------------------------------------------------------------
+Every Coin Counts
+
+
+---------------------------------------------------------------------
+RÉSUMÉ (champ "Brief overview", une phrase)
+---------------------------------------------------------------------
+Wolves stop swallowing septims, giants stop carrying purses, and a bandit's pocket no longer grows with your level. Gold comes from who people are. No ESP.
+
+
+---------------------------------------------------------------------
+IMAGES
+---------------------------------------------------------------------
+- art/banner.png (1920x480) : image d'en-tête de la page (Header image).
+- art/key.png (1920x1080) : image principale (Primary image), vignette et première image de la galerie.
+
+
+---------------------------------------------------------------------
+DESCRIPTION (champ principal, BBCode)
+---------------------------------------------------------------------
+
+[center][size=6][color=#e6b65c][b]Every Coin Counts[/b][/color][/size]
+[size=4][i][color=#e8d9b8]Every coin has a story.[/color][/i][/size][/center]
+
+[line]
+
+[center][i][color=#b8a88a]You skin the wolf. Pelt, meat, a fang…
+…and fourteen septims, minted in Solitude, warm from its stomach.
+
+You cut down the bandit at the river crossing. At level 5 he had twenty coins.
+At level 40, the same man, in the same rags, guards a hundred and twenty.[/color][/i][/center]
+
+[line]
+
+[size=5][color=#e6b65c][b]Gold that makes sense[/b][/color][/size]
+
+In Skyrim, gold falls from the sky. Beasts carry it, giants who have never traded a thing in their lives carry hundreds, and every purse in the world swells as you level up, so gold stops meaning anything by the time you can afford a house.
+
+[b]Every Coin Counts[/b] gives every coin an origin.
+
+[list]
+[*][color=#e8d9b8][b]Beasts carry no purse[/b][/color] — Wolves, bears, sabre cats, horses, dogs, spiders, chaurus, trolls, werewolves, werebears, lurkers, rieklings and giants no longer drop septims. The rest of what they leave behind stays.
+[*][color=#e8d9b8][b]Gold by rank, not by your level[/b][/color] — A bandit carries a bandit's purse, whether you are level 5 or 50. A chief carries more than his men, an Imperial officer more than a Stormcloak recruit. The amounts are drawn at random around the game's own average.
+[*][color=#e8d9b8][b]A little more at the start, much less later[/b][/color] — About 30 % less gold over a whole game. Early on you find a bit more than before; at high level, gold stays something you earn.
+[*][color=#e8d9b8][b]The hoards stay[/b][/color] — Dragons keep their gold, giant camps keep the belongings of the travellers they crushed, and every treasure a mod author placed on a boss is left alone.
+[/list]
+
+[size=4][b]A bandit's purse, before and after:[/b][/size]
+[list]
+[*]Vanilla: 25 coins at level 1, about 75 from level 30.
+[*]Every Coin Counts: 15 to 62 coins (39 on average), at every level.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]How it works[/b][/color][/size]
+
+Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, after every plugin and every patch[/b], on the leveled lists as your game really sees them.
+
+[list]
+[*][b]It tells beasts from people by what carries them[/b] — a death item loses its gold only if every NPC that carries it is a creature. A list shared with a single humanoid is kept as it is.
+[*][b]It follows your load order[/b] — each gold list keeps its own weight: if a mod made bandit chiefs richer, they stay richer, just not tied to your level any more.
+[*][b]It never breaks on a missing mod[/b] — every form from a plugin you do not have is simply skipped.
+[*][b]It tells you what it did[/b] — the log lists every change, and where the gold of your game comes from, with averages at several levels.
+[*][b]It costs nothing[/b] — about 2 milliseconds at launch. No script, no event, nothing in your save.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]What it never touches[/b][/color][/size]
+
+[list]
+[*]Quest rewards, the Thieves Guild, the Dark Brotherhood, and gold placed by hand.
+[*]Merchants and the prices of things.
+[*]Citizens' pockets: the poor, the common folk and the rich already carry what they should.
+[*]Your perks: Golden Touch and Imperial Luck work as before.
+[*]The loose change on a corpse (a handful of coins).
+[*]Ancient tombs and Dwemer ruins: that is [url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url]'s domain.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]Plays well with[/b][/color][/size]
+
+[list]
+[*][b]Every Crumb Counts[/b] and [b]TombLoot[/b] — same family, same approach, no overlap.
+[*][b]Open World Loot[/b] — tested. It halves the loose change, Every Coin Counts handles the rest.
+[*][b]Economy mods that change prices[/b] (RoleRim Evolving Economy tested) — complementary: they change what things cost, Every Coin Counts changes how much gold you find.
+[*][b]MorrowLoot Ultimate and other loot overhauls[/b] — Every Coin Counts starts from the amounts they set, and only removes the link to your level.
+[*][b]Bashed Patch, Synthesis[/b] — applied after them.
+[*][b]Dragon War, Diverse Werewolves, creature and dungeon mods[/b] — covered automatically when their creatures use death items; their bosses' treasure is never touched.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]Installing or removing mid-game[/b][/color][/size]
+
+[list]
+[*][b]Installed mid-game:[/b] beasts follow the new rules at once (what they leave is drawn when they die). NPCs and chests you have already met keep their gold until their area resets.
+[*][b]Removed:[/b] nothing is stored in your save. Gold goes back to vanilla as areas reset.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]For the curious[/b][/color][/size]
+
+[b]Config:[/b] [font=Courier New]Data/SKSE/Plugins/EveryCoinCounts/EveryCoinCounts.json[/font], fully commented. Turn either part off, change the rarity (0.7 by default: 0.5 for scarcer gold, 1.0 to only remove the link to your level), add a gold list from another mod, or exclude a creature.
+
+[b]Log:[/b] [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/EveryCoinCounts.log[/font].
+
+[line]
+
+[size=4][color=#e6b65c][b]Requirements[/b][/color][/size]
+
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/30379]SKSE64[/url]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url]
+[/list]
+
+[size=4][color=#e6b65c][b]Game version[/b][/color][/size]
+
+[list]
+[*][b]Tested:[/b] Skyrim Anniversary Edition 1.6.1170 (Steam).
+[*][b]Skyrim SE 1.5.97 and the 2026 update (1.7.x):[/b] built for them through Address Library, not tested in game yet. If you play one of them, please say in the comments whether it works: the log file says whether Every Coin Counts loaded.
+[*]No VR.
+[/list]
+
+[size=4][color=#e6b65c][b]The family[/b][/color][/size]
+
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/196605]Every Crumb Counts[/url] — food where it makes sense.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url] — ancient tombs, ancient loot.
+[/list]
+
+[size=4][color=#e6b65c][b]License and source[/b][/color][/size]
+
+Every Coin Counts is free software under the GNU General Public License v3 or later. The source code is on [url=https://github.com/Narziel/EveryCoinCounts]GitHub[/url] (one tag per version). It links CommonLibSSE-NG and several MIT/BSD libraries; their notices are in [font=Courier New]THIRD_PARTY_LICENSES.txt[/font].
+
+[center][i][color=#b8a88a]Every coin has a story.[/color][/i][/center]
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 1 « Mod details »
+---------------------------------------------------------------------
+Mod name ............ Every Coin Counts
+Version ............. 1.0.0
+Author .............. Narziels
+Category ............ Gameplay   [À VÉRIFIER : « Economy » si la catégorie existe sur Skyrim SE]
+Language ............ English
+Brief overview ...... (section RÉSUMÉ ci-dessus)
+Detailed description  (section DESCRIPTION ci-dessus)
+Adult content ....... Non
+Tags (choisir parmi la liste de Nexus) : Gameplay, Immersion, Lore-Friendly, Leveled Lists, Loot, Economy, SKSE, No ESP
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 2 « Media »
+---------------------------------------------------------------------
+Header image ........ art/banner.png
+Primary image ....... art/key.png
+Titre de l'image principale : Every Coin Counts — Every coin has a story.
+Description de l'image principale : Original artwork. Beasts carry no purse; gold follows rank, not level.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 3 « Files »
+---------------------------------------------------------------------
+Fichier 1 (seul fichier ; la source est sur GitHub, comme pour TombLoot)
+  File name ......... Every Coin Counts
+  Version ........... 1.0.0
+  Category .......... Main Files
+  Fichier ........... G:\Skyrim\_build\EveryCoinCounts\EveryCoinCounts-1.0.0.zip
+  Description ....... The mod: SKSE plugin and its commented config. Install with your mod manager. Requires SKSE64 and Address Library.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 4 « Requirements »
+---------------------------------------------------------------------
+Mod requirements (onglet des anciens prérequis, comme pour TombLoot) :
+  - SKSE64 ................................. https://www.nexusmods.com/skyrimspecialedition/mods/30379   Note : Required.
+  - Address Library for SKSE Plugins ....... https://www.nexusmods.com/skyrimspecialedition/mods/32444   Note : Required.
+Off-site requirements : aucun. DLC requirements : aucun.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 5 « Permissions »
+---------------------------------------------------------------------
+Mêmes réponses que TombLoot (GPL-3.0-or-later) : tout autorisé, avec crédit.
+
+Texte libre des permissions (« Additional notes ») :
+
+Every Coin Counts is released under the GNU General Public License v3 or later. You may use, modify, translate and redistribute it, including in your own mods and collections, as long as you keep the license and share your source code under the same terms. The source is on GitHub: https://github.com/Narziel/EveryCoinCounts. The artwork in the header and primary image is original and may be reused under the same terms. A credit and a link back are always appreciated.
+
+Déclaration IA (comme TombLoot) : code et images faits avec l'aide d'une IA, testés à la main en jeu.
+
+
+---------------------------------------------------------------------
+ONGLET « Logs » (changelog, une ligne par point)
+---------------------------------------------------------------------
+1.0.0
+- Initial release.
+- Beasts carry no purse: death items given only to creatures lose their gold, the rest stays.
+- Gold by rank, not by the player's level: 20 gold lists give the same purse at every level, about 30 % less over a whole game.
+- Report in the log.
+
+
+---------------------------------------------------------------------
+PREMIER MESSAGE (onglet Posts, à épingler)
+---------------------------------------------------------------------
+[b]Welcome to Every Coin Counts![/b]
+
+Thank you for trying it. A few things that help me help you:
+
+[list]
+[*][b]Found a beast with gold, or a purse that still grows with your level?[/b] Open [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/EveryCoinCounts.log[/font] and tell me which creature or NPC it was; the log lists every death item and gold list that was changed.
+[*][b]Too much or too little gold?[/b] Change "rarity" in the config (0.7 by default) and tell me what feels right: it helps tune the default.
+[*][b]Playing Skyrim SE 1.5.97 or the 2026 update (1.7.x)?[/b] Please tell me whether it works for you, with your game version.
+[/list]
+
+The source code is on [url=https://github.com/Narziel/EveryCoinCounts]GitHub[/url], and pull requests are welcome.
+
+[i]Every coin has a story.[/i]

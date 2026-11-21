@@ -180,6 +180,9 @@ namespace Survey
 		std::ranges::sort(sortedRaces, [](auto& a, auto& b) { return a.second->withGold > b.second->withGold; });
 		logger::info("[Races] {} races have NPCs that carry gold (average per NPC with gold, at level {})", sortedRaces.size(), ref);
 		for (auto& [race, s] : sortedRaces) {
+			if (!full) {
+				break;
+			}
 			logger::info("[Races] {} [{}]: {} of {} NPCs carry gold ({} use a template's inventory), inventory {:.1f}, death item {:.1f}",
 				Name(race), race ? Keywords(race, "ActorType") : ""s, s->withGold, s->npcs, s->templated, s->inventory / s->withGold,
 				s->death / s->withGold);

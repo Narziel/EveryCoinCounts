@@ -61,10 +61,10 @@
 	},
 
 	// Report in the log, after the changes: "full" (every gold list, race, chest source and NPC
-	// source), "summary" or "off".
-	"survey": "full",
+	// source), "summary" (totals and the largest sources) or "off".
+	"survey": "summary",
 
-	// Player levels at which the average gold of each source is computed. The middle one sorts the
-	// lists.
+	// Player levels at which the average gold of each source is computed: they stand for "a whole
+	// game" in block C, and the middle one sorts the report.
 	"survey_levels": [ 1, 10, 20, 30, 50 ]
 }
