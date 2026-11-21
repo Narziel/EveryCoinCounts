@@ -1,0 +1,10 @@
+// Every Coin Counts — gold that makes sense.
+// Step 1 (survey): nothing is changed in the game; the log lists where gold comes from.
+{
+	// "full" (every gold list, race, chest source and NPC source), "summary" or "off".
+	"survey": "full",
+
+	// Player levels at which the average gold of each source is computed. The middle one sorts the
+	// lists.
+	"survey_levels": [ 1, 10, 20, 30, 50 ]
+}
