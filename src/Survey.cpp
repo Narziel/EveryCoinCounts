@@ -205,6 +205,7 @@ namespace Survey
 			std::uint32_t templated{ 0 };  // inventory from a template: not counted here
 			double        inventory{ 0.0 };
 			double        death{ 0.0 };
+			std::vector<std::string> examples;  // NPCs with gold in their inventory, and where it comes from
 		};
 		std::map<const RE::TESRace*, RaceStat> races;
 		Sources                                npcSources, deathSources, chestSources;
@@ -221,6 +222,9 @@ namespace Survey
 			npc->ForEachContainerObject([&](RE::ContainerObject& a_obj) {
 				if (a_obj.obj && ReachesGold(a_obj.obj)) {
 					inv += a_obj.count * Expected(a_obj.obj, ref);
+					if (r.examples.size() < 4) {
+						r.examples.push_back(std::format("{} \"{}\" < {} x{}", Name(npc), npc->GetName(), Name(a_obj.obj), a_obj.count));
+					}
 					npcSources[{ a_obj.obj, a_obj.count }].form = a_obj.obj;
 					npcSources[{ a_obj.obj, a_obj.count }].count = a_obj.count;
 					npcSources[{ a_obj.obj, a_obj.count }].Add(npc);
@@ -252,6 +256,9 @@ namespace Survey
 			logger::info("[Races] {} [{}]: {} of {} NPCs carry gold ({} use a template's inventory), inventory {:.1f}, death item {:.1f}",
 				Name(race), race ? Keywords(race, "ActorType") : ""s, s->withGold, s->npcs, s->templated, s->inventory / s->withGold,
 				s->death / s->withGold);
+			for (const auto& e : s->examples) {
+				logger::info("[Races]   inventory: {}", e);
+			}
 		}
 
 		// 3. Chests.
