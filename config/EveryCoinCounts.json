@@ -14,7 +14,9 @@
 		"keep_keywords": [ "ActorTypeNPC", "ActorTypeDragon", "ActorTypeUndead" ],
 
 		// Death items always stripped, or never stripped, whatever their users.
-		"include": [],
+		"include": [
+			"Dragonborn.esm|0x032C7B" // DLC2DeathItemBoar (also on a coffin stand-in with no race keyword)
+		],
 		"exclude": [],
 
 		// Sub-lists whose gold always stays: perks (Golden Touch, Imperial Luck).
