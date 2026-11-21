@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Every Coin Counts — Copyright (C) 2026 narziel. See COPYING.
 
+#include "Beasts.h"
 #include "Config.h"
 #include "Survey.h"
 
@@ -12,7 +13,13 @@ namespace
 			return;
 		}
 		const auto config = Config::Load();
-		if (config.survey != Config::Survey::kOff) {
+		{
+			const auto start = std::chrono::steady_clock::now();
+			Beasts::Apply(config);
+			const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
+			logger::info("[Startup] Beasts: {} ms", ms);
+		}
+		if (config.survey != Config::Survey::kOff) {  // after the changes: the survey shows what the game will give
 			const auto start = std::chrono::steady_clock::now();
 			Survey::Run(config);
 			const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();

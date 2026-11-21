@@ -4,12 +4,12 @@
 #include "Survey.h"
 
 #include "Forms.h"
+#include "Gold.h"
 
 namespace Survey
 {
 	namespace
 	{
-		constexpr RE::FormID kGoldID = 0x0000000F;  // Gold001
 		RE::TESForm*         gold = nullptr;
 
 		// "EditorID Plugin|0xID" when powerofthree's Tweaks keeps editor IDs, else the label alone.
@@ -19,87 +19,15 @@ namespace Survey
 			return edid && *edid ? std::format("{} {}", edid, Forms::Label(a_form)) : Forms::Label(a_form);
 		}
 
-		// Does this form give gold, directly or through its sub-lists?
-		std::unordered_map<const RE::TESForm*, bool> reaches;
-		bool ReachesGold(const RE::TESForm* a_form, std::uint32_t a_depth = 0)
-		{
-			if (!a_form) {
-				return false;
-			}
-			if (a_form == gold) {
-				return true;
-			}
-			const auto* list = a_form->As<RE::TESLevItem>();
-			if (!list || a_depth > 32) {
-				return false;
-			}
-			if (auto it = reaches.find(a_form); it != reaches.end()) {
-				return it->second;
-			}
-			reaches[a_form] = false;  // a loop gives nothing
-			bool found = false;
-			for (const auto& e : list->entries) {
-				if (ReachesGold(e.form, a_depth + 1)) {
-					found = true;
-					break;
-				}
-			}
-			reaches[a_form] = found;
-			return found;
-		}
-
-		// Average gold one roll of a form gives at a player level, following the engine's rules for
-		// leveled lists: entries at or below the level; all of them ("use all"), one among all of
-		// them ("from all levels"), or one among those at the highest level; then the chance none.
-		std::map<std::pair<const RE::TESForm*, std::uint16_t>, double> memo;
-		double Expected(const RE::TESForm* a_form, std::uint16_t a_level, std::uint32_t a_depth = 0)
-		{
-			if (!a_form) {
-				return 0.0;
-			}
-			if (a_form == gold) {
-				return 1.0;
-			}
-			auto* list = const_cast<RE::TESLevItem*>(a_form->As<RE::TESLevItem>());
-			if (!list || a_depth > 32 || !ReachesGold(a_form)) {
-				return 0.0;
-			}
-			const auto key = std::make_pair(a_form, a_level);
-			if (auto it = memo.find(key); it != memo.end()) {
-				return it->second;
-			}
-			memo[key] = 0.0;  // a loop gives nothing
-
-			std::vector<const RE::LEVELED_OBJECT*> eligible;
-			std::uint16_t                          top = 0;
-			for (const auto& e : list->entries) {
-				if (e.level <= a_level) {
-					eligible.push_back(&e);
-					top = (std::max)(top, e.level);
-				}
-			}
-			const auto flags = list->llFlags;
-			const bool useAll = (flags & RE::TESLeveledList::kUseAll) != 0;
-			const bool fromAll = (flags & RE::TESLeveledList::kCalculateFromAllLevelsLTOrEqPCLevel) != 0;
-			if (!useAll && !fromAll) {
-				std::erase_if(eligible, [&](const auto* e) { return e->level != top; });
-			}
-			double sum = 0.0;
-			for (const auto* e : eligible) {
-				sum += e->count * Expected(e->form, a_level, a_depth + 1);
-			}
-			double value = useAll || eligible.empty() ? sum : sum / static_cast<double>(eligible.size());
-			const double none = list->chanceGlobal ? list->chanceGlobal->value : static_cast<double>(list->chanceNone);
-			value *= 1.0 - std::clamp(none, 0.0, 100.0) / 100.0;
-			memo[key] = value;
-			return value;
-		}
+		bool   ReachesGold(const RE::TESForm* a_form) { return Gold::Reaches(a_form); }
+		double Expected(const RE::TESForm* a_form, std::uint16_t a_level) { return Gold::Expected(a_form, a_level); }
 
 		std::string Values(const RE::TESForm* a_form, std::int32_t a_count, const std::vector<std::uint16_t>& a_levels)
 		{
 			std::string out;
 			for (auto l : a_levels) {
-				out += std::format("{}{:.0f}@{}", out.empty() ? "" : " ", a_count * Expected(a_form, l), l);
+				const double v = a_count * Expected(a_form, l);
+				out += v < 10.0 ? std::format("{}{:.1f}@{}", out.empty() ? "" : " ", v, l) : std::format("{}{:.0f}@{}", out.empty() ? "" : " ", v, l);
 			}
 			return out;
 		}
@@ -163,13 +91,12 @@ namespace Survey
 
 	void Run(const Config& a_config)
 	{
-		gold = RE::TESForm::LookupByID(kGoldID);
+		gold = Gold::Coin();
 		if (!gold) {
 			logger::error("[Survey] Gold001 not found: survey skipped");
 			return;
 		}
-		reaches.clear();
-		memo.clear();
+		Gold::Reset();
 		const auto& levels = a_config.surveyLevels;
 		const auto  ref = levels[levels.size() / 2];  // reference level for sorting (20 by default)
 		const bool  full = a_config.survey == Config::Survey::kFull;

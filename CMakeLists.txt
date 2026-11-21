@@ -55,6 +55,10 @@ set(SOURCES
 	src/Survey.cpp
 	src/Config.h
 	src/Config.cpp
+	src/Gold.h
+	src/Gold.cpp
+	src/Beasts.h
+	src/Beasts.cpp
 )
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SOURCES})
 

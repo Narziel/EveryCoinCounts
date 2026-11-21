@@ -1,7 +1,32 @@
 // Every Coin Counts — gold that makes sense.
-// Step 1 (survey): nothing is changed in the game; the log lists where gold comes from.
+// Forms are written "Plugin.esp|0xLOCALID" (local ID, without the load order index).
 {
-	// "full" (every gold list, race, chest source and NPC source), "summary" or "off".
+	// Block A: beasts carry no purse. A death item given only to creatures loses its gold; the rest
+	// of its content (a swallowed ring, a gem) stays. Creature inventories, where mod authors put a
+	// boss's treasure, are never touched.
+	"beasts": {
+		"enabled": true,
+
+		// A creature: its race has one of these keywords…
+		"creature_keywords": [ "ActorTypeAnimal", "ActorTypeCreature" ],
+		// …and none of these. Dragons keep their hoard; draugr and dragon priests belong to tombs
+		// (TombLoot).
+		"keep_keywords": [ "ActorTypeNPC", "ActorTypeDragon", "ActorTypeUndead" ],
+
+		// Death items always stripped, or never stripped, whatever their users.
+		"include": [],
+		"exclude": [],
+
+		// Sub-lists whose gold always stays: perks (Golden Touch, Imperial Luck).
+		"keep_lists": [
+			"Skyrim.esm|0x10FD8B", // LootPerkGoldenTouch
+			"Skyrim.esm|0x0424EB", // LootPerkGoldenTouchChange
+			"Skyrim.esm|0x0AA02C"  // LootImperialLuck
+		]
+	},
+
+	// Report in the log, after the changes: "full" (every gold list, race, chest source and NPC
+	// source), "summary" or "off".
 	"survey": "full",
 
 	// Player levels at which the average gold of each source is computed. The middle one sorts the

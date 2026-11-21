@@ -6,6 +6,22 @@
 namespace
 {
 	const std::filesystem::path kFile{ "Data/SKSE/Plugins/EveryCoinCounts/EveryCoinCounts.json" };
+
+	// The array at a_key, or a_default when the key is missing.
+	std::vector<std::string> Strings(const nlohmann::json& a_json, const char* a_key, std::vector<std::string> a_default = {})
+	{
+		auto it = a_json.find(a_key);
+		if (it == a_json.end() || !it->is_array()) {
+			return a_default;
+		}
+		std::vector<std::string> out;
+		for (const auto& v : *it) {
+			if (v.is_string()) {
+				out.push_back(v.get<std::string>());
+			}
+		}
+		return out;
+	}
 }
 
 Config Config::Load()
@@ -21,6 +37,15 @@ Config Config::Load()
 		if (auto it = json.find("survey"); it != json.end() && it->is_string()) {
 			const auto mode = it->get<std::string>();
 			cfg.survey = mode == "off" ? Survey::kOff : mode == "summary" ? Survey::kSummary : Survey::kFull;
+		}
+		if (auto it = json.find("beasts"); it != json.end() && it->is_object()) {
+			auto& b = cfg.beasts;
+			b.enabled = it->value("enabled", true);
+			b.creatureKeywords = Strings(*it, "creature_keywords", b.creatureKeywords);
+			b.keepKeywords = Strings(*it, "keep_keywords", b.keepKeywords);
+			b.include = Strings(*it, "include");
+			b.exclude = Strings(*it, "exclude");
+			b.keepLists = Strings(*it, "keep_lists");
 		}
 		if (auto it = json.find("survey_levels"); it != json.end() && it->is_array()) {
 			std::vector<std::uint16_t> levels;
@@ -43,6 +68,8 @@ Config Config::Load()
 	for (auto l : cfg.surveyLevels) {
 		levels += std::format("{}{}", levels.empty() ? "" : ", ", l);
 	}
-	logger::info("[Config] read: survey {}, levels {}", kSurveyNames[static_cast<int>(cfg.survey)], levels);
+	logger::info("[Config] read: survey {}, levels {}; beasts {} ({} included, {} excluded, {} kept lists)",
+		kSurveyNames[static_cast<int>(cfg.survey)], levels, cfg.beasts.enabled ? "on" : "off", cfg.beasts.include.size(),
+		cfg.beasts.exclude.size(), cfg.beasts.keepLists.size());
 	return cfg;
 }
