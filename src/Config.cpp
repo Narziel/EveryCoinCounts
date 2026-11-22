@@ -54,6 +54,13 @@ Config Config::Load()
 			r.spread = std::clamp(it->value("spread", 0.6), 0.0, 1.0);
 			r.lists = Strings(*it, "lists");
 		}
+		if (auto it = json.find("ghosts"); it != json.end() && it->is_object()) {
+			auto& g = cfg.ghosts;
+			g.enabled = it->value("enabled", true);
+			g.keywords = Strings(*it, "keywords", g.keywords);
+			g.ghostFlag = it->value("ghost_flag", true);
+			g.exclude = Strings(*it, "exclude");
+		}
 		if (auto it = json.find("survey_levels"); it != json.end() && it->is_array()) {
 			std::vector<std::uint16_t> levels;
 			for (const auto& v : *it) {

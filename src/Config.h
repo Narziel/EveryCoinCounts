@@ -37,6 +37,17 @@ struct Config
 	};
 	Rank rank;
 
+	// Ghosts carry no purse: when a ghost dies, the gold it inherited (often from bandit templates)
+	// is removed before its remains are searched.
+	struct Ghosts
+	{
+		bool                     enabled{ true };
+		std::vector<std::string> keywords{ "ActorTypeGhost" };  // on the actor or its race
+		bool                     ghostFlag{ true };              // the actor's "Is Ghost" flag also counts
+		std::vector<std::string> exclude;                        // actor bases that keep their gold
+	};
+	Ghosts ghosts;
+
 	Survey                     survey{ Survey::kSummary };
 	std::vector<std::uint16_t> surveyLevels{ 1, 10, 20, 30, 50 };  // player levels at which expected gold is computed
 

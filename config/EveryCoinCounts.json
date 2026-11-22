@@ -60,6 +60,19 @@
 		]
 	},
 
+	// Ghosts carry no purse. Many ghosts are built on bandit templates and inherit their gold; those
+	// lists are shared with living bandits, so the gold is taken from the ghost when it dies, before
+	// its remains are searched. Their gear and ectoplasm stay.
+	"ghosts": {
+		"enabled": true,
+		// A ghost: the actor or its race has one of these keywords…
+		"keywords": [ "ActorTypeGhost" ],
+		// …or the actor has the "Is Ghost" flag (some vanilla ghosts have no keyword).
+		"ghost_flag": true,
+		// Actor bases that keep their gold ("Plugin.esp|0xLOCALID").
+		"exclude": []
+	},
+
 	// Report in the log, after the changes: "full" (every gold list, race, chest source and NPC
 	// source), "summary" (totals and the largest sources) or "off".
 	"survey": "summary",

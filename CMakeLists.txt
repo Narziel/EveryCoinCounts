@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
 	EveryCoinCounts
-	VERSION 1.0.0
+	VERSION 1.1.0
 	LANGUAGES CXX
 )
 
@@ -61,6 +61,8 @@ set(SOURCES
 	src/Beasts.cpp
 	src/Rank.h
 	src/Rank.cpp
+	src/Ghosts.h
+	src/Ghosts.cpp
 )
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SOURCES})
 

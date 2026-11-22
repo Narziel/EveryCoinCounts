@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Ghosts carry no purse. Many ghosts (Halldir's Cairn, for one) are built on bandit templates and inherited a bandit's gold. When a ghost dies, its gold is removed before its remains are searched; its gear and ectoplasm stay. A ghost is an actor with the ActorTypeGhost keyword or the "Is Ghost" flag. New `ghosts` section in the config (on by default, with an exclusion list).
+
 ## 1.0.0
 
 First release.
