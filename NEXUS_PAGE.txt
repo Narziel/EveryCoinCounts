@@ -29,6 +29,8 @@ IMAGES
 DESCRIPTION (champ principal, BBCode)
 ---------------------------------------------------------------------
 
+[center][img]https://raw.githubusercontent.com/Narziel/EveryCoinCounts/main/art/banner.png[/img][/center]
+
 [center][size=6][color=#e6b65c][b]Every Coin Counts[/b][/color][/size]
 [size=4][i][color=#e8d9b8]Every coin has a story.[/color][/i][/size][/center]
 
