@@ -48,6 +48,17 @@ struct Config
 	};
 	Ghosts ghosts;
 
+	// Skeletons met outdoors carry no purse either: bones that walk out of the ground have no use for
+	// coins. In tombs and ruins (interiors) their gold is left to TombLoot.
+	struct Skeletons
+	{
+		bool                     enabled{ true };
+		std::vector<std::string> races{ "skeleton" };  // a race whose EditorID contains one of these (any case)
+		bool                     outdoorsOnly{ true };  // false: in interiors too
+		std::vector<std::string> exclude;               // actor bases that keep their gold
+	};
+	Skeletons skeletons;
+
 	Survey                     survey{ Survey::kSummary };
 	std::vector<std::uint16_t> surveyLevels{ 1, 10, 20, 30, 50 };  // player levels at which expected gold is computed
 

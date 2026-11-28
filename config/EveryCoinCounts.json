@@ -73,6 +73,19 @@
 		"exclude": []
 	},
 
+	// Skeletons met outdoors carry no purse: bones that rise from the ground by a road or a ruin have no
+	// use for coins. When one dies outdoors, its gold is removed before its remains are searched; its
+	// bones and gear stay. In tombs and ruins (interiors) their gold is left to TombLoot.
+	"skeletons": {
+		"enabled": true,
+		// A skeleton: its race's EditorID contains one of these (any case).
+		"races": [ "skeleton" ],
+		// false: in interiors too.
+		"outdoors_only": true,
+		// Actor bases that keep their gold ("Plugin.esp|0xLOCALID").
+		"exclude": []
+	},
+
 	// Report in the log, after the changes: "full" (every gold list, race, chest source and NPC
 	// source), "summary" (totals and the largest sources) or "off".
 	"survey": "summary",

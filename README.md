@@ -1,6 +1,6 @@
 # Every Coin Counts
 
-SKSE plugin for Skyrim Anniversary Edition: gold that makes sense. Beasts and ghosts carry no purse, and the gold of bandits, soldiers and monsters depends on who they are, not on the player's level. No ESP, no Papyrus script; everything is applied in memory at launch, after every other plugin and loot patch.
+SKSE plugin for Skyrim Anniversary Edition: gold that makes sense. Beasts, ghosts and skeletons met outdoors carry no purse, and the gold of bandits, soldiers and monsters depends on who they are, not on the player's level. No ESP, no Papyrus script; everything is applied in memory at launch, after every other plugin and loot patch.
 
 Part of a small family of "coherent world" mods with Every Crumb Counts (food) and TombLoot (tomb loot).
 
@@ -12,7 +12,7 @@ At data load:
 
 1. **Beasts carry no purse.** Every death item (`DeathItemWolf`, `DeathItemGiant`…) that gives gold is checked: if every NPC that carries it is a creature (its race has `ActorTypeAnimal` or `ActorTypeCreature`, and none of `ActorTypeNPC`, `ActorTypeDragon`, `ActorTypeUndead`; NPCs whose traits come from a template are not counted, their race is a stand-in), its gold is removed. Gold put straight in the death item is replaced by an empty list; a sub-list that gives gold is replaced, in that death item only, by a copy without gold made at launch. Everything else stays. Creature inventories, where mod authors put a boss's treasure, are never touched. The perk lists (Golden Touch, Imperial Luck) are kept.
 2. **Gold by rank, not by level.** Each listed gold list (gold only: `LootBanditGold`, `LootBanditGoldBoss`, Forsworn, soldiers, vampires, werewolves, hagravens, necromancers, Falmer, giant camps, dragons) is rewritten with five amounts at level 1, one picked at random. The amounts are centred on the list's own average over a whole game (as the load order set it) times the rarity (0.7 by default), from 0.4 to 1.6 times that.
-3. **Ghosts carry no purse.** Many ghosts are built on bandit templates and inherit a bandit's gold, from lists shared with living bandits. A death listener checks only the dead actor: if it is a ghost (`ActorTypeGhost` keyword or "Is Ghost" flag), its gold is removed before its remains are searched; gear and ectoplasm stay. For any other death it returns at once.
+3. **Ghosts carry no purse.** Many ghosts are built on bandit templates and inherit a bandit's gold, from lists shared with living bandits. A death listener checks only the dead actor: if it is a ghost (`ActorTypeGhost` keyword or "Is Ghost" flag), its gold is removed before its remains are searched; gear and ectoplasm stay. Skeletons met outdoors (a race whose EditorID contains `skeleton`, in an exterior cell) lose their gold the same way; in tombs and ruins it is left to TombLoot. For any other death it returns at once.
 4. A report in `Documents/My Games/Skyrim Special Edition/SKSE/EveryCoinCounts.log` lists what was changed, then where gold comes from (lists, chests, NPC inventories, death items) with averages at several player levels.
 
 Never touched: quest rewards, the Thieves Guild and Dark Brotherhood, gold placed by hand, merchants, citizens' pockets, perks, tombs (draugr, dragon priests, Dwemer ruins: TombLoot's domain).
@@ -53,7 +53,7 @@ src/
   Gold.*         gold in leveled lists, following the engine's rules (average per player level)
   Beasts.*       block A: death items of creatures without gold
   Rank.*         block C: gold lists by rank
-  Ghosts.*       ghosts lose their gold when they die
+  Ghosts.*       ghosts and skeletons met outdoors lose their gold when they die
   Survey.*       report in the log
   Forms.*        "Plugin|0xID" references
 ```

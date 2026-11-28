@@ -22,6 +22,7 @@ IMAGES
 ---------------------------------------------------------------------
 - art/banner.png (1920x480) : image d'en-tête de la page (Header image).
 - art/key.png (1920x1080) : image principale (Primary image), vignette et première image de la galerie.
+- G:/Skyrim/BannerLoot/art/series.png (1920x1080) : la série, deuxième image de la galerie (ajoutée en 1.2.0).
 
 
 ---------------------------------------------------------------------
@@ -50,6 +51,7 @@ In Skyrim, gold falls from the sky. Beasts carry it, giants who have never trade
 [list]
 [*][color=#e8d9b8][b]Beasts carry no purse[/b][/color] — Wolves, bears, sabre cats, horses, dogs, spiders, chaurus, trolls, werewolves, werebears, lurkers, rieklings and giants no longer drop septims. The rest of what they leave behind stays.
 [*][color=#e8d9b8][b]Ghosts carry no purse[/b][/color] — Many ghosts are built on bandits and inherited their purse: the spirits of Halldir's Cairn left septims in their ectoplasm. Now a ghost's gold vanishes with it; its gear stays.
+[*][color=#e8d9b8][b]Neither do skeletons on the road[/b][/color] — Bones that rise by a road or a ruin have no use for coins: a skeleton killed outdoors leaves its bones and its gear, not a purse. In tombs, their gold is left to TombLoot.
 [*][color=#e8d9b8][b]Gold by rank, not by your level[/b][/color] — A bandit carries a bandit's purse, whether you are level 5 or 50. A chief carries more than his men, an Imperial officer more than a Stormcloak recruit. The amounts are drawn at random around the game's own average.
 [*][color=#e8d9b8][b]A little more at the start, much less later[/b][/color] — About 30 % less gold over a whole game. Early on you find a bit more than before; at high level, gold stays something you earn.
 [*][color=#e8d9b8][b]The hoards stay[/b][/color] — Dragons keep their gold, giant camps keep the belongings of the travellers they crushed, and every treasure a mod author placed on a boss is left alone.
@@ -72,7 +74,7 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [*][b]It follows your load order[/b] — each gold list keeps its own weight: if a mod made bandit chiefs richer, they stay richer, just not tied to your level any more.
 [*][b]It never breaks on a missing mod[/b] — every form from a plugin you do not have is simply skipped.
 [*][b]It tells you what it did[/b] — the log lists every change, and where the gold of your game comes from, with averages at several levels.
-[*][b]It costs nothing[/b] — about 2 milliseconds at launch. No script, nothing in your save; a single death listener that ignores everything but ghosts.
+[*][b]It costs nothing[/b] — about 2 milliseconds at launch. No script, nothing in your save; a single death listener that ignores everything but ghosts and skeletons.
 [/list]
 
 [line]
@@ -140,6 +142,7 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [list]
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/196605]Every Crumb Counts[/url] — food where it makes sense.
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url] — ancient tombs, ancient loot.
+[*][b]BannerLoot[/b] [À COMPLÉTER : lien Nexus de BannerLoot] — every banner keeps its own: the chests of the living factions hold their own gear.
 [/list]
 
 [size=4][color=#e6b65c][b]License and source[/b][/color][/size]
@@ -153,7 +156,7 @@ Every Coin Counts is free software under the GNU General Public License v3 or la
 FORMULAIRE NEXUS — ÉTAPE 1 « Mod details »
 ---------------------------------------------------------------------
 Mod name ............ Every Coin Counts
-Version ............. 1.1.0
+Version ............. 1.2.0
 Author .............. Narziels
 Category ............ Gameplay   [À VÉRIFIER : « Economy » si la catégorie existe sur Skyrim SE]
 Language ............ English
@@ -177,9 +180,9 @@ FORMULAIRE NEXUS — ÉTAPE 3 « Files »
 ---------------------------------------------------------------------
 Fichier 1 (seul fichier ; la source est sur GitHub, comme pour TombLoot)
   File name ......... Every Coin Counts
-  Version ........... 1.1.0
+  Version ........... 1.2.0
   Category .......... Main Files
-  Fichier ........... G:\Skyrim\_build\EveryCoinCounts\EveryCoinCounts-1.1.0.zip
+  Fichier ........... G:\Skyrim\_build\EveryCoinCounts\EveryCoinCounts-1.2.0.zip
   Description ....... The mod: SKSE plugin and its commented config. Install with your mod manager. Requires SKSE64 and Address Library.
 
 
@@ -207,6 +210,9 @@ Déclaration IA (comme TombLoot) : code et images faits avec l'aide d'une IA, te
 ---------------------------------------------------------------------
 ONGLET « Logs » (changelog, une ligne par point)
 ---------------------------------------------------------------------
+1.2.0
+- Skeletons met outdoors carry no purse: their gold is removed when they die, their bones and gear stay. In tombs and ruins it is left to TombLoot. New "skeletons" section in the config.
+
 1.1.0
 - Ghosts carry no purse: many ghosts (Halldir's Cairn) inherited a bandit's gold; it is removed when they die, their gear stays. New "ghosts" section in the config.
 

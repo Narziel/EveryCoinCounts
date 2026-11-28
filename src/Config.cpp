@@ -61,6 +61,13 @@ Config Config::Load()
 			g.ghostFlag = it->value("ghost_flag", true);
 			g.exclude = Strings(*it, "exclude");
 		}
+		if (auto it = json.find("skeletons"); it != json.end() && it->is_object()) {
+			auto& s = cfg.skeletons;
+			s.enabled = it->value("enabled", true);
+			s.races = Strings(*it, "races", s.races);
+			s.outdoorsOnly = it->value("outdoors_only", true);
+			s.exclude = Strings(*it, "exclude");
+		}
 		if (auto it = json.find("survey_levels"); it != json.end() && it->is_array()) {
 			std::vector<std::uint16_t> levels;
 			for (const auto& v : *it) {
