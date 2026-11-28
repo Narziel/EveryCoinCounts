@@ -34,7 +34,7 @@ DESCRIPTION (champ principal, BBCode)
 [center][size=6][color=#e6b65c][b]Every Coin Counts[/b][/color][/size]
 [size=4][i][color=#e8d9b8]Every coin has a story.[/color][/i][/size][/center]
 
-[line]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/divider.png[/img][/center]
 
 [center][i][color=#b8a88a]You skin the wolf. Pelt, meat, a fang…
 …and fourteen septims, minted in Solitude, warm from its stomach.
@@ -42,9 +42,11 @@ DESCRIPTION (champ principal, BBCode)
 You cut down the bandit at the river crossing. At level 5 he had twenty coins.
 At level 40, the same man, in the same rags, guards a hundred and twenty.[/color][/i][/center]
 
-[line]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/features.png[/img][/center]
 
-[size=5][color=#e6b65c][b]Gold that makes sense[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/divider.png[/img][/center]
+
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-gold-that-makes-sense.png[/img][/center]
 
 In Skyrim, gold falls from the sky. Beasts carry it, giants who have never traded a thing in their lives carry hundreds, and every purse in the world swells as you level up, so gold stops meaning anything by the time you can afford a house.
 
@@ -65,9 +67,7 @@ In Skyrim, gold falls from the sky. Beasts carry it, giants who have never trade
 [*]Every Coin Counts: 15 to 62 coins (39 on average), at every level.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]How it works[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-how-it-works.png[/img][/center]
 
 Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, after every plugin and every patch[/b], on the leveled lists as your game really sees them.
 
@@ -79,9 +79,7 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [*][color=#e6a84a][b]It costs nothing[/b][/color] — about 2 milliseconds at launch. No script, nothing in your save; a single death listener that ignores everything but ghosts and skeletons.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]What it never touches[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-what-it-never-touches.png[/img][/center]
 
 [list]
 [*]Quest rewards, the Thieves Guild, the Dark Brotherhood, and gold placed by hand.
@@ -92,9 +90,7 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [*]Ancient tombs and Dwemer ruins: that is [url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url]'s domain.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]Plays well with[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-plays-well-with.png[/img][/center]
 
 [list]
 [*][color=#e6a84a][b]Every Crumb Counts[/b][/color] and [b]TombLoot[/b] — same family, same approach, no overlap.
@@ -105,26 +101,20 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [*][color=#e6a84a][b]Dragon War, Diverse Werewolves, creature and dungeon mods[/b][/color] — covered automatically when their creatures use death items; their bosses' treasure is never touched.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]Installing or removing mid-game[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-installing-or-removing-mid-game.png[/img][/center]
 
 [list]
 [*][color=#e6a84a][b]Installed mid-game:[/b][/color] beasts follow the new rules at once (what they leave is drawn when they die). NPCs and chests you have already met keep their gold until their area resets.
 [*][color=#e6a84a][b]Removed:[/b][/color] nothing is stored in your save. Gold goes back to vanilla as areas reset.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]For the curious[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-for-the-curious.png[/img][/center]
 
 [b]Config:[/b] [font=Courier New]Data/SKSE/Plugins/EveryCoinCounts/EveryCoinCounts.json[/font], fully commented. Turn any part off, change the rarity (0.7 by default: 0.5 for scarcer gold, 1.0 to only remove the link to your level), add a gold list from another mod, or exclude a creature.
 
 [b]Log:[/b] [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/EveryCoinCounts.log[/font].
 
-[line]
-
-[size=4][color=#e6b65c][b]Requirements[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-requirements.png[/img][/center]
 
 [list]
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/30379]SKSE64[/url]
@@ -139,7 +129,7 @@ Every Coin Counts does not live in a plugin. It works [b]at launch, in memory, a
 [*]No VR.
 [/list]
 
-[size=4][color=#e6b65c][b]The family[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/everycoincounts/h-the-family.png[/img][/center]
 
 [list]
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/196605]Every Crumb Counts[/url] — food where it makes sense.
